@@ -1,0 +1,33 @@
+{
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "tsc && vite build",
+		"preview": "vite preview",
+		"lint": "biome lint --write",
+		"lint:check": "biome lint",
+		"biome": "biome check --write",
+		"biome:check": "biome check",
+		"format": "biome format --write",
+		"format:check": "biome format"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.4.10",
+		"typescript": "~6.0.2",
+		"vite": "^8.2.2"
+	},
+	"browserslist": {
+		"development": [
+			"last 2 chrome versions",
+			"last 2 firefox versions",
+			"last 2 edge versions"
+		],
+		"production": [
+			">1%",
+			"last 5 versions",
+			"Firefox ESR",
+			"not ie < 11"
+		]
+	}
+}
