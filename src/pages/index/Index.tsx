@@ -157,9 +157,6 @@ export default function Index() {
 				</Card>
 
 				<Card withBorder padding="lg">
-					<Title order={3} mb="md">
-						Status
-					</Title>
 					<StatusSection attributes={attributes} magicUser={magicUser} />
 				</Card>
 

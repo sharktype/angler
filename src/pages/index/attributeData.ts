@@ -105,6 +105,8 @@ export interface Status {
 	name: string;
 	description: string;
 	arcaneOnly?: boolean;
+	/** Reverses the colour direction: higher value is more dangerous (e.g. carry-weight). */
+	reversed?: boolean;
 }
 
 export const STATUSES: readonly Status[] = [
@@ -127,6 +129,7 @@ export const STATUSES: readonly Status[] = [
 		key: "carryWeight",
 		name: "Carry-weight",
 		description: "Maximum weight you can carry, in kilograms.",
+		reversed: true,
 	},
 	{
 		key: "sanity",
