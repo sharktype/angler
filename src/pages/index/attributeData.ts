@@ -5,8 +5,12 @@ export interface Attribute {
 	description: string;
 }
 
+export type AttributeCategoryId = "mental" | "social" | "physical" | "arcane";
+
 export interface AttributeCategory {
+	id: AttributeCategoryId;
 	title: string;
+	color: string;
 	attributes: Attribute[];
 }
 
@@ -18,14 +22,16 @@ export interface PointBuyOption {
 
 export const POINT_BUY_OPTIONS: readonly PointBuyOption[] = [
 	{ value: "low", label: "Low Fantasy", points: 20 },
-	{ value: "high", label: "High Fantasy (default)", points: 30 },
+	{ value: "high", label: "High Fantasy (recommended)", points: 30 },
 	{ value: "epic", label: "Epic Fantasy", points: 40 },
 	{ value: "power", label: "Power Fantasy", points: 50 },
 ];
 
 export const ATTRIBUTE_CATEGORIES: readonly AttributeCategory[] = [
 	{
+		id: "mental",
 		title: "Mental",
+		color: "blue",
 		attributes: [
 			{ name: "Logic", description: "Pure mental power, reasoning, intellect." },
 			{ name: "Retention", description: "Ability to retain and recall information." },
@@ -35,7 +41,9 @@ export const ATTRIBUTE_CATEGORIES: readonly AttributeCategory[] = [
 		],
 	},
 	{
+		id: "social",
 		title: "Social",
+		color: "pink",
 		attributes: [
 			{ name: "Charm", description: "Attractiveness, wit, charisma, magnetism." },
 			{ name: "Guile", description: "Manipulation, intimidation, lies." },
@@ -45,7 +53,9 @@ export const ATTRIBUTE_CATEGORIES: readonly AttributeCategory[] = [
 		],
 	},
 	{
+		id: "physical",
 		title: "Physical",
+		color: "green",
 		attributes: [
 			{ name: "Power", description: "Physical strength, carry-weight." },
 			{ name: "Precision", description: "Finesse, hand-eye coordination." },
@@ -55,7 +65,9 @@ export const ATTRIBUTE_CATEGORIES: readonly AttributeCategory[] = [
 		],
 	},
 	{
+		id: "arcane",
 		title: "Arcane",
+		color: "violet",
 		attributes: [
 			{ name: "Elements", description: "Elemental magic (fire, water, air, earth)." },
 			{ name: "Psyche", description: "Mental magic (telekinesis, telepathy, illusions)." },
@@ -65,6 +77,14 @@ export const ATTRIBUTE_CATEGORIES: readonly AttributeCategory[] = [
 		],
 	},
 ];
+
+export function getCategoryAttributeNames(id: AttributeCategoryId): readonly string[] {
+	return (
+		ATTRIBUTE_CATEGORIES.find((category) => category.id === id)?.attributes.map(
+			(attribute) => attribute.name,
+		) ?? []
+	);
+}
 
 export const DEFAULT_ATTRIBUTES: Record<string, AttributeLevel> = Object.fromEntries(
 	ATTRIBUTE_CATEGORIES.flatMap((category) =>

@@ -18,20 +18,25 @@ interface AttributeRowProps {
 	name: string;
 	description: string;
 	level: AttributeLevelType;
-	onIncrease: () => void;
-	onDecrease: () => void;
+
+	isDisabled?: boolean;
+
 	canIncrease: boolean;
 	canDecrease: boolean;
+
+	onIncrease: () => void;
+	onDecrease: () => void;
 }
 
 export function AttributeRow({
 	name,
 	description,
 	level,
-	onIncrease,
-	onDecrease,
+	isDisabled = false,
 	canIncrease,
 	canDecrease,
+	onIncrease,
+	onDecrease,
 }: AttributeRowProps) {
 	const info = getAttributeLevelInfo(level);
 	const modifierLabel = `${info.modifier >= 0 ? "+" : ""}${info.modifier}`;
@@ -54,7 +59,7 @@ export function AttributeRow({
 				<Button
 					size="compact-xs"
 					variant="subtle"
-					disabled={!canDecrease}
+					disabled={isDisabled || !canDecrease}
 					onClick={onDecrease}
 				>
 					−
@@ -62,7 +67,7 @@ export function AttributeRow({
 				<Button
 					size="compact-xs"
 					variant="subtle"
-					disabled={!canIncrease}
+					disabled={isDisabled || !canIncrease}
 					onClick={onIncrease}
 					title={nextCost !== null ? `Cost: ${nextCost}` : undefined}
 				>

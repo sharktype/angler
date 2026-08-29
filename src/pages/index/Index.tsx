@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import {
+	ActionIcon,
+	Box,
 	Button,
 	Card,
 	Container,
@@ -13,6 +15,7 @@ import {
 	Text,
 	Title,
 } from "@mantine/core";
+import { FaDiceD20 } from "react-icons/fa";
 import { AttributeRow } from "./AttributeRow";
 import { AttributeLevel, getAttributeLevelInfo, getCostToIncrease } from "./attributeLevel";
 import {
@@ -20,6 +23,7 @@ import {
 	DEFAULT_ATTRIBUTES,
 	POINT_BUY_OPTIONS,
 	STATUSES,
+	getCategoryAttributeNames,
 } from "./attributeData";
 
 export default function Index() {
@@ -66,6 +70,19 @@ export default function Index() {
 		});
 	};
 
+	const handleMagicUserChange = (checked: boolean) => {
+		setMagicUser(checked);
+		if (!checked) {
+			setAttributes((current) => {
+				const next = { ...current };
+				for (const name of getCategoryAttributeNames("arcane")) {
+					next[name] = AttributeLevel.Unskilled;
+				}
+				return next;
+			});
+		}
+	};
+
 	const reset = () => {
 		setLevel(1);
 		setPointBuy("high");
@@ -76,10 +93,10 @@ export default function Index() {
 	return (
 		<Container size="lg" py="xl">
 			<Stack gap="lg">
-				<div>
-					<Title order={1}>Character Creator</Title>
-					<Text c="dimmed">Point-buy your character&apos;s core attributes.</Text>
-				</div>
+				<Box>
+					<Title order={1}>Angler Character Sheet</Title>
+					<Text c="dimmed">Point Buy Method</Text>
+				</Box>
 
 				<Card withBorder padding="lg">
 					<Stack gap="md">
@@ -111,7 +128,7 @@ export default function Index() {
 							label="Magic user"
 							description="Unlocks the Arcane attribute category."
 							checked={magicUser}
-							onChange={(event) => setMagicUser(event.currentTarget.checked)}
+							onChange={(event) => handleMagicUserChange(event.currentTarget.checked)}
 						/>
 
 						<Group justify="space-between" align="center">
@@ -150,36 +167,53 @@ export default function Index() {
 				</Card>
 
 				<Grid>
-					{ATTRIBUTE_CATEGORIES.filter(
-						(category) => category.title !== "Arcane" || magicUser,
-					).map((category) => (
-						<Grid.Col key={category.title} span={{ base: 12, md: 6 }}>
-							<Card withBorder padding="lg">
-								<Title order={3} mb="md">
-									{category.title}
-								</Title>
-								<Stack gap="xs">
-									{category.attributes.map((attribute) => {
-										const level = attributes[attribute.name];
-										const cost = getCostToIncrease(level);
-										const canIncrease = cost !== null && cost <= pointsRemaining;
-										return (
-											<AttributeRow
-												key={attribute.name}
-												name={attribute.name}
-												description={attribute.description}
-												level={level}
-												canIncrease={canIncrease}
-												canDecrease={level > AttributeLevel.Unskilled}
-												onIncrease={() => changeAttribute(attribute.name, 1)}
-												onDecrease={() => changeAttribute(attribute.name, -1)}
-											/>
-										);
-									})}
-								</Stack>
-							</Card>
-						</Grid.Col>
-					))}
+					{ATTRIBUTE_CATEGORIES.map((category) => {
+						const disabled = category.id === "arcane" && !magicUser;
+						return (
+							<Grid.Col key={category.id} span={{ base: 12, md: 6 }}>
+								<Card
+									withBorder
+									padding="lg"
+									style={{
+										backgroundColor: `color-mix(in srgb, var(--mantine-color-${category.color}-6) 12%, var(--mantine-color-body))`,
+										opacity: disabled ? 0.5 : 1,
+									}}
+								>
+									<Group mb="md" gap="xs">
+										<ActionIcon
+											variant="subtle"
+											color="gray"
+											aria-label={`Roll ${category.title}`}
+											onClick={() => {}}
+										>
+											<FaDiceD20 />
+										</ActionIcon>
+										<Title order={3}>{category.title}</Title>
+									</Group>
+									<Stack gap="xs">
+										{category.attributes.map((attribute) => {
+											const level = attributes[attribute.name];
+											const cost = getCostToIncrease(level);
+											const canIncrease = cost !== null && cost <= pointsRemaining;
+											return (
+												<AttributeRow
+													key={attribute.name}
+													name={attribute.name}
+													description={attribute.description}
+													level={level}
+													canIncrease={canIncrease}
+													canDecrease={level > AttributeLevel.Unskilled}
+													onIncrease={() => changeAttribute(attribute.name, 1)}
+													onDecrease={() => changeAttribute(attribute.name, -1)}
+													isDisabled={disabled}
+												/>
+											);
+										})}
+									</Stack>
+								</Card>
+							</Grid.Col>
+						);
+					})}
 				</Grid>
 			</Stack>
 		</Container>
