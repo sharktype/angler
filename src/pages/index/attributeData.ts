@@ -92,7 +92,16 @@ export const DEFAULT_ATTRIBUTES: Record<string, AttributeLevel> = Object.fromEnt
 	),
 );
 
+export type StatusKey =
+	| "hitPoints"
+	| "wounds"
+	| "fatigue"
+	| "carryWeight"
+	| "sanity"
+	| "mana";
+
 export interface Status {
+	key: StatusKey;
 	name: string;
 	description: string;
 	arcaneOnly?: boolean;
@@ -100,28 +109,34 @@ export interface Status {
 
 export const STATUSES: readonly Status[] = [
 	{
+		key: "hitPoints",
 		name: "Hit Points",
-		description: "How much damage you can take before being incapacitated.",
+		description: "Zero means incapacitated; further hits add wounds.",
 	},
 	{
+		key: "wounds",
 		name: "Wounds",
-		description: "Lasting injuries that impair your character.",
+		description: "Zero means dead; wounds reduce maximum HP, fatigue, carry-weight, and mana.",
 	},
 	{
+		key: "fatigue",
 		name: "Fatigue",
-		description: "Exhaustion, only relieved by rest, sleep, and certain items.",
+		description: "Fuel for strenuous actions like attacks.",
 	},
 	{
+		key: "carryWeight",
 		name: "Carry-weight",
-		description: "How much weight your character can carry.",
+		description: "Maximum weight you can carry, in kilograms.",
 	},
 	{
+		key: "sanity",
 		name: "Sanity",
-		description: "Mental stability under stress and horror.",
+		description: "Zero means completely insane; higher is more stable.",
 	},
 	{
+		key: "mana",
 		name: "Mana",
-		description: "A resource that replenishes after each combat, unlike Fatigue.",
+		description: "Replenishes after every combat.",
 		arcaneOnly: true,
 	},
 ];

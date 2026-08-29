@@ -1,4 +1,5 @@
-import { Badge, Button, Group, Stack, Text } from "@mantine/core";
+import { ActionIcon, Badge, Button, Group, Stack, Text } from "@mantine/core";
+import { FaDiceD20 } from "react-icons/fa";
 import {
 	AttributeLevel,
 	type AttributeLevel as AttributeLevelType,
@@ -18,25 +19,22 @@ interface AttributeRowProps {
 	name: string;
 	description: string;
 	level: AttributeLevelType;
-
-	isDisabled?: boolean;
-
-	canIncrease: boolean;
-	canDecrease: boolean;
-
+	disabled?: boolean;
 	onIncrease: () => void;
 	onDecrease: () => void;
+	canIncrease: boolean;
+	canDecrease: boolean;
 }
 
 export function AttributeRow({
 	name,
 	description,
 	level,
-	isDisabled = false,
-	canIncrease,
-	canDecrease,
+	disabled = false,
 	onIncrease,
 	onDecrease,
+	canIncrease,
+	canDecrease,
 }: AttributeRowProps) {
 	const info = getAttributeLevelInfo(level);
 	const modifierLabel = `${info.modifier >= 0 ? "+" : ""}${info.modifier}`;
@@ -44,8 +42,17 @@ export function AttributeRow({
 
 	return (
 		<Group justify="space-between" align="center" wrap="nowrap" gap="xs">
+			<ActionIcon
+				variant="subtle"
+				color="gray"
+				size="sm"
+				aria-label={`Roll ${name}`}
+				onClick={() => {}}
+			>
+				<FaDiceD20 />
+			</ActionIcon>
 			<Stack gap={0} style={{ flex: 1, minWidth: 0 }}>
-				<Text fw={500} size="sm">
+				<Text size="sm">
 					{name}
 				</Text>
 				<Text size="xs" c="dimmed">
@@ -59,7 +66,7 @@ export function AttributeRow({
 				<Button
 					size="compact-xs"
 					variant="subtle"
-					disabled={isDisabled || !canDecrease}
+					disabled={disabled || !canDecrease}
 					onClick={onDecrease}
 				>
 					−
@@ -67,7 +74,7 @@ export function AttributeRow({
 				<Button
 					size="compact-xs"
 					variant="subtle"
-					disabled={isDisabled || !canIncrease}
+					disabled={disabled || !canIncrease}
 					onClick={onIncrease}
 					title={nextCost !== null ? `Cost: ${nextCost}` : undefined}
 				>

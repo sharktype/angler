@@ -1,33 +1,32 @@
 import { useMemo, useState } from "react";
 import {
-	ActionIcon,
 	Box,
 	Button,
 	Card,
 	Container,
 	Grid,
 	Group,
-	NumberInput,
+	Input,
 	Progress,
 	Select,
+	Slider,
 	Stack,
 	Switch,
 	Text,
 	Title,
 } from "@mantine/core";
-import { FaDiceD20 } from "react-icons/fa";
 import { AttributeRow } from "./AttributeRow";
+import { StatusSection } from "./StatusSection";
 import { AttributeLevel, getAttributeLevelInfo, getCostToIncrease } from "./attributeLevel";
 import {
 	ATTRIBUTE_CATEGORIES,
 	DEFAULT_ATTRIBUTES,
 	POINT_BUY_OPTIONS,
-	STATUSES,
 	getCategoryAttributeNames,
 } from "./attributeData";
 
 export default function Index() {
-	const [level, setLevel] = useState<string | number>(1);
+	const [level, setLevel] = useState(1);
 	const [pointBuy, setPointBuy] = useState("high");
 	const [magicUser, setMagicUser] = useState(false);
 	const [attributes, setAttributes] = useState<Record<string, AttributeLevel>>(
@@ -100,15 +99,25 @@ export default function Index() {
 
 				<Card withBorder padding="lg">
 					<Stack gap="md">
-						<Grid>
+						<Grid columnGap="xl">
 							<Grid.Col span={{ base: 12, sm: 6 }}>
-								<NumberInput
-									label="Level"
-									min={1}
-									max={20}
-									value={level}
-									onChange={setLevel}
-								/>
+								<Input.Wrapper label="Level">
+									<Slider
+										label={(value) => `Level ${value}`}
+										min={1}
+										max={20}
+										step={1}
+										marks={[
+											{ value: 1, label: "1" },
+											{ value: 5, label: "5" },
+											{ value: 10, label: "10" },
+											{ value: 15, label: "15" },
+											{ value: 20, label: "20" },
+										]}
+										value={level}
+										onChange={setLevel}
+									/>
+								</Input.Wrapper>
 							</Grid.Col>
 							<Grid.Col span={{ base: 12, sm: 6 }}>
 								<Select
@@ -125,10 +134,11 @@ export default function Index() {
 						</Grid>
 
 						<Switch
-							label="Magic user"
+							label="Is Arcane"
 							description="Unlocks the Arcane attribute category."
 							checked={magicUser}
 							onChange={(event) => handleMagicUserChange(event.currentTarget.checked)}
+							styles={{ body: { alignItems: "center" } }}
 						/>
 
 						<Group justify="space-between" align="center">
@@ -150,20 +160,7 @@ export default function Index() {
 					<Title order={3} mb="md">
 						Status
 					</Title>
-					<Grid>
-						{STATUSES.filter((status) => !status.arcaneOnly || magicUser).map(
-							(status) => (
-								<Grid.Col key={status.name} span={{ base: 12, sm: 6, md: 4 }}>
-									<Text fw={500} size="sm">
-										{status.name}
-									</Text>
-									<Text size="xs" c="dimmed">
-										{status.description}
-									</Text>
-								</Grid.Col>
-							),
-						)}
-					</Grid>
+					<StatusSection attributes={attributes} magicUser={magicUser} />
 				</Card>
 
 				<Grid>
@@ -179,17 +176,9 @@ export default function Index() {
 										opacity: disabled ? 0.5 : 1,
 									}}
 								>
-									<Group mb="md" gap="xs">
-										<ActionIcon
-											variant="subtle"
-											color="gray"
-											aria-label={`Roll ${category.title}`}
-											onClick={() => {}}
-										>
-											<FaDiceD20 />
-										</ActionIcon>
-										<Title order={3}>{category.title}</Title>
-									</Group>
+									<Title order={3} mb="md">
+										{category.title}
+									</Title>
 									<Stack gap="xs">
 										{category.attributes.map((attribute) => {
 											const level = attributes[attribute.name];
@@ -201,11 +190,11 @@ export default function Index() {
 													name={attribute.name}
 													description={attribute.description}
 													level={level}
+													disabled={disabled}
 													canIncrease={canIncrease}
 													canDecrease={level > AttributeLevel.Unskilled}
 													onIncrease={() => changeAttribute(attribute.name, 1)}
 													onDecrease={() => changeAttribute(attribute.name, -1)}
-													isDisabled={disabled}
 												/>
 											);
 										})}

@@ -33,5 +33,6 @@ export function getCostToIncrease(level: AttributeLevel): number | null {
 	if (level >= MAX_ATTRIBUTE_LEVEL) {
 		return null;
 	}
+
 	return ATTRIBUTE_LEVELS[level + 1].cumulativeCost - ATTRIBUTE_LEVELS[level].cumulativeCost;
 }
