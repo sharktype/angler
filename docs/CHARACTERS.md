@@ -65,9 +65,9 @@ to competent, 3 from competent to expert, and 5 from expert to savant. This mean
 points to go from unskilled to savant in one attribute.
 
 Whenever you need to point-buy where the points you don't spend don't carry over (such as in
-character creation), you can expend all of your remaining points to increase anything except your
-highest attribute by one level. If all of your attributes are the same level, you can increase any
-attribute by one level.
+character creation), you can expend all of your remaining points to increase your lowest attribute
+by one level. If all of your attributes are the same level, you can increase any attribute by one
+level.
 
 Attribute checks are made via a d20 roll with the attribute level acting as a modifier. This is
 always:
@@ -85,7 +85,7 @@ critical failure. A bare success is when the result is exactly the target number
 is when the result is exactly one below the target number. Everything else is a "normal" success or
 failure.
 
-The GM is encouraged to treat these differently to other cases of success or failure.
+Designers are encouraged to treat these differently to other cases of success or failure.
 
 ### Mental
 
@@ -116,8 +116,11 @@ The GM is encouraged to treat these differently to other cases of success or fai
 
 ### Arcane
 
-In a story with magic, Arcane is completely separate. The GM is encouraged to name five schools of
-magic that work with their game setting and (ideally) eight skills for each school of magic.
+In a story with magic, Arcane is completely separate. Designers are encouraged to name five schools
+of magic that work with their setting and (ideally) eight skills for each school of magic.
+
+It is recommended to add 5 more points in point buy if you're including Arcane, except in a Low
+Fantasy setting.
 
 The default schools of magic in Angler are based on sources of magic:
 
@@ -220,7 +223,7 @@ then become more likely to be rolled than their parent skill.
 
 ## Sub-skills
 
-Sub-skills are not recommended for tabletop campaigns, but are supported.
+Sub-skills are not recommended for every game, but are supported.
 
 A sub-skill is usually homebrew. A sub-skill can be anywhere from unskilled to the same level as the
 parent skill, but not higher. For example, if you have expert Medicine, you can have up to expert
@@ -228,12 +231,11 @@ Herbalism, but not savant Surgery.
 
 To increase the level of a sub-skill, you have two options:
 
-1. Ask the GM if you can/hand-waved/arbitrary. This is recommended for all tabletop games, so you
-   don't need to worry about the mathematics. This can also work for any game that does not intend
-   to change the numbers over time.
+1. Hand-wave it. This can work for any game that does not intend to change the numbers over time, so
+   you don't need to worry about the mathematics.
 2. Every two levels, you can bump one of your sub-skills up by one level. With this method, level 20
    players can bump 10 times, and it takes 4 bumps to get to savant, which means at level 20 you can
-   still only have two sub-skills at savant. This is the recommended method for video games.
+   still only have two sub-skills at savant. This is the recommended method.
 
 Generally, we recommend the second option for all games that use sub-skills at all with option 1
 only as a fallback simpler option.
@@ -243,11 +245,6 @@ only as a fallback simpler option.
 Personality sliders are almost entirely homebrew and do not have anything to do with sliders and so
 on. This information is likely hidden from the player and is only useful when _randomly generating
 characters_ or for people who already know they want something like this.
-
-Some aspects of personality _are_ actually represented by the attributes and skills, e.g., thinking
-vs feeling. A high Logic and low Empathy character is not physically able to be a Feeling character
-over a Thinking one, according to the rules set out here. Similarly, a high Empathy character is not
-allowed to be selfish.
 
 - Introvert, ambivert, extrovert: energy, social approach, comfort zone.
 - Sadistic, even-handed, merciful: how a character treats enemies and those who they have power
