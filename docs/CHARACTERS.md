@@ -5,25 +5,25 @@
 Status attributes have a maximum and change cleanly over time. They are:
 
 - Hit Points
-    1. 0 represents "incapacitated." A character who is hit while incapacitated gains a wound.
-    2. HP Capacity: (Constitution + 1) \* 5.
+  1. 0 represents "incapacitated." A character who is hit while incapacitated gains a wound.
+  2. HP Capacity: (Constitution + 1) \* 5.
 - Wounds
-    1. 0 represents "dead." A wound is therefore actually "capacity for wounds." A character who
-       becomes incapacitated immediately gains a wound. Wounds decrease maximum hit points, fatigue,
-       carry weight, and mana by the percentage of wounds gained versus the capacity.
-    2. Wound Capacity: (Recovery) + 2.
+  1. 0 represents "dead." A wound is therefore actually "capacity for wounds." A character who
+     becomes incapacitated immediately gains a wound. Wounds decrease maximum hit points, fatigue,
+     carry weight, and mana by the percentage of wounds gained versus the capacity.
+  2. Wound Capacity: (Recovery) + 2.
 - Fatigue
-    1. Fatigue is used for actions like attacks, and is up to the game system to use. A fatigue
-       capacity of 20 roughly represents "20 strenuous actions performable from max freshness."
-    2. Fatigue Capacity: 12 + (Constitution + 1) \* 4.
+  1. Fatigue is used for actions like attacks, and is up to the game system to use. A fatigue
+     capacity of 20 roughly represents "20 strenuous actions performable from max freshness."
+  2. Fatigue Capacity: 12 + (Constitution + 1) \* 4.
 - Carry-weight
-    1. Carry-weight is the maximum weight a character can carry, in kilograms. It is recommended to
-       omit this from your table or game system if there is no call for it or it is disliked.
-    2. Carry-weight Capacity: 10 + Power x 25 kg.
+  1. Carry-weight is the maximum weight a character can carry, in kilograms. It is recommended to
+     omit this from your table or game system if there is no call for it or it is disliked.
+  2. Carry-weight Capacity: 10 + Power x 25 kg.
 - Sanity
-    1. Sanity is a roleplaying value, where 0 represents "completely insane." Higher sanity
-       capacities represent better willpower and/or mental stability.
-    2. Sanity Capacity: 7 + Resolve x 5 + Common Sense + 2.
+  1. Sanity is a roleplaying value, where 0 represents "completely insane." Higher sanity
+     capacities represent better willpower and/or mental stability.
+  2. Sanity Capacity: 7 + Resolve x 5 + Common Sense + 2.
 
 > Remember, attributes are 0-indexed, so they start from Level 0 (e.g., Level 0 Constitution).
 
@@ -165,18 +165,18 @@ then become more likely to be rolled than their parent skill.
 ### Mental Skills
 
 - Medicine: ability to treat diseases and wounds.
-    1. Sub-skills: Surgery, Herbalism, First Aid, Pharmacy, and Psychology.
+  1. Sub-skills: Surgery, Herbalism, First Aid, Pharmacy, and Psychology.
 - Crafting: ability to create things.
-    1. Sub-skills: Tailoring, Fletching, Smithing, Cooking, Engineering, and Computing.
+  1. Sub-skills: Tailoring, Fletching, Smithing, Cooking, Engineering, and Computing.
 - Navigation: ability to find one's way.
-    1. Sub-skills: Land, Sea, Air, and Space.
+  1. Sub-skills: Land, Sea, Air, and Space.
 - Investigation: ability to use known pieces to point to a fact.
 - Tactics: ability to judge the enemy and the situation.
 - Commerce: appraisal of goods and understanding of the local and wider economy.
 - Lore: represents knowledge that is actually known (tied to Retention).
-    1. Sub-skills: History, Arcana, Religion, Nature, and Geography.
+  1. Sub-skills: History, Arcana, Religion, Nature, and Geography.
 - Survival: experience and ability to survive in the wilds.
-    1. Sub-skills: Fishing, Camping, Woodcutting, Sailing, Hunting, and Plants.
+  1. Sub-skills: Fishing, Camping, Woodcutting, Sailing, Hunting, and Plants.
 
 ### Social Skills
 
@@ -186,13 +186,13 @@ then become more likely to be rolled than their parent skill.
 - Highborn (etiquette, politics): the wisdom and belonging of being with those with wealth and
   power.
 - Culture: tactile belonging to a specific culture.
-    1. Sub-skills: specific cultures depending on the setting.
+  1. Sub-skills: specific cultures depending on the setting.
 - Animals: animal handling ability.
 - Institutions: belonging to specific institutions.
-    1. Sub-skills: specific institutions depending on the setting, e.g., Faith, Military, Guilds,
-       Naval, etc.
+  1. Sub-skills: specific institutions depending on the setting, e.g., Faith, Military, Guilds,
+     Naval, etc.
 - Language: ability to speak and understand languages.
-    1. Sub-skills: specific languages depending on the setting.
+  1. Sub-skills: specific languages depending on the setting.
 
 ### Physical Skills
 
@@ -202,7 +202,7 @@ then become more likely to be rolled than their parent skill.
 - Ranged (heavy and crossbows)
 - Riding: ability to ride a horse or other mounts well.
 - Stealth: ability to physically make less sound and have less presence.
-    1. Sub-skills: lock-picking, pickpocketing.
+  1. Sub-skills: lock-picking, pickpocketing.
 - Athletics: ability to perform specific feats of strength and endurance.
 - Acrobatics: ability to perform feats requiring acrobatic finesse.
 
@@ -210,7 +210,7 @@ then become more likely to be rolled than their parent skill.
 
 - Alchemy: ability to create potions, poisons, and other magical substances.
 - Enchantment: ability to enchant and inscribe items with magic.
-    1. Sub-skills: weapons, armour, runes, cards.
+  1. Sub-skills: weapons, armour, runes, cards.
 - Counter-spell: ability to detect and counter the spells of others.
 - Resistance: ability to resist the spells of others and maintain concentration under duress.
 - Meta-magic: ability to modify, understand, and create spells.
