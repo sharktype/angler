@@ -5,66 +5,72 @@
 Status attributes have a maximum and change cleanly over time. They are:
 
 - Hit Points
-    - 0 represents "incapacitated." A character who is hit while incapacitated gains a wound.
-    - HP Capacity: (Constitution + 1) \* 5.
+    1. 0 represents "incapacitated." A character who is hit while incapacitated gains a wound.
+    2. HP Capacity: (Constitution + 1) \* 5.
 - Wounds
-    - 0 represents "dead." A wound is therefore actually "capacity for wounds." A character who becomes incapacitated
-      immediately gains a wound. Wounds decrease maximum hit points, fatigue, carry weight, and mana by the percentage
-      of wounds gained versus the capacity.
-    - Wound Capacity: (Recovery) + 2.
+    1. 0 represents "dead." A wound is therefore actually "capacity for wounds." A character who
+       becomes incapacitated immediately gains a wound. Wounds decrease maximum hit points, fatigue,
+       carry weight, and mana by the percentage of wounds gained versus the capacity.
+    2. Wound Capacity: (Recovery) + 2.
 - Fatigue
-    - Fatigue is used for actions like attacks, and is up to the game system to use. A fatigue capacity of 20 roughly
-      represents "20 strenuous actions performable from max freshness."
-    - Fatigue Capacity: 12 + (Constitution + 1) \* 4.
+    1. Fatigue is used for actions like attacks, and is up to the game system to use. A fatigue
+       capacity of 20 roughly represents "20 strenuous actions performable from max freshness."
+    2. Fatigue Capacity: 12 + (Constitution + 1) \* 4.
 - Carry-weight
-    - Carry-weight is the maximum weight a character can carry, in kilograms. It is recommended to omit this from your
-      table or game system if there is no call for it or it is disliked.
-    - Carry-weight Capacity: 10 + Power x 25 kg.
+    1. Carry-weight is the maximum weight a character can carry, in kilograms. It is recommended to
+       omit this from your table or game system if there is no call for it or it is disliked.
+    2. Carry-weight Capacity: 10 + Power x 25 kg.
 - Sanity
-    - Sanity is a roleplaying value, where 0 represents "completely insane." Higher sanity capacities represent better
-      willpower and/or mental stability.
-    - Sanity Capacity: 7 + Resolve x 5 + Common Sense + 2.
+    1. Sanity is a roleplaying value, where 0 represents "completely insane." Higher sanity
+       capacities represent better willpower and/or mental stability.
+    2. Sanity Capacity: 7 + Resolve x 5 + Common Sense + 2.
 
 > Remember, attributes are 0-indexed, so they start from Level 0 (e.g., Level 0 Constitution).
 
-Magic users also get Mana, which is a replenishing resource after every combat, unlike Fatigue, which can only be
-mitigated by resting, sleep, and some items.
+Magic users also get Mana, which is a replenishing resource after every combat, unlike Fatigue,
+which can only be mitigated by resting, sleep, and some items.
 
-Magic use outside of combat uses Fatigue rather than Mana to represent that magic cannot be freely used with impunity.
+Magic use outside of combat uses Fatigue rather than Mana to represent that magic cannot be freely
+used with impunity.
 
-Mana Capacity is calculated as simply the sum of all Arcane levels. Spell Slot count is equal to the ceiling of
-Mana Capacity divided by 3 (so the most powerful mage in the world would have 7 spell slots). Spell slots can only be
-switched out into a different spell when at a safe rest point.
+Mana Capacity is calculated as simply the sum of all Arcane levels. Spell Slot count is equal to the
+ceiling of Mana Capacity divided by 3 (so the most powerful mage in the world would have 7 spell
+slots). Spell slots can only be switched out into a different spell when at a safe rest point.
 
-Spells cost the same amount of mana from low to high level. However, spell power and ability can evolve over time. For
-example, a Firebolt known by a caster can turn into a Fire Lance later on: same spell essentially, same mana cost, but
-considerably more powerful.
+Spells cost the same amount of mana from low to high level. However, spell power and ability can
+evolve over time. For example, a Firebolt known by a caster can turn into a Fire Lance later on:
+same spell essentially, same mana cost, but considerably more powerful.
 
 ## Attributes
 
 Characters have a level from level 1 to 20.
 
-Characters have fifteen core attributes separated into three categories: Mental, Social, and Physical, with an optional
-fourth category for magical/supernatural characters in settings where that is appropriate.
+Characters have fifteen core attributes separated into three categories: Mental, Social, and
+Physical, with an optional fourth category for magical/supernatural characters in settings where
+that is appropriate.
 
-There are five levels of each attribute, skill, and sub-skill: unskilled, novice, competent, expert, and savant.
+There are five levels of each attribute, skill, and sub-skill: unskilled, novice, competent, expert,
+and savant.
 
-In the Point Buy system, players can spend points to increase their attributes depending on the setting of the game:
+In the Point Buy system, players can spend points to increase their attributes depending on the
+setting of the game:
 
 - Low Fantasy: 20 points
 - High Fantasy: 30 points (recommended)
 - Epic Fantasy: 40 points
 - Power Fantasy: 50 points
 
-Each attribute starts at "unskilled." It costs 1 point to go from unskilled to novice, 2 from novice to competent, 3
-from competent to expert, and 5 from expert to savant. This means that it costs 11 points to go from unskilled to
-savant in one attribute.
+Each attribute starts at "unskilled." It costs 1 point to go from unskilled to novice, 2 from novice
+to competent, 3 from competent to expert, and 5 from expert to savant. This means that it costs 11
+points to go from unskilled to savant in one attribute.
 
-Whenever you need to point-buy where the points you don't spend don't carry over (such as in character creation), you
-can expend all of your remaining points to increase anything except your highest attribute by one level. If all of your
-attributes are the same level, you can increase any attribute by one level.
+Whenever you need to point-buy where the points you don't spend don't carry over (such as in
+character creation), you can expend all of your remaining points to increase anything except your
+highest attribute by one level. If all of your attributes are the same level, you can increase any
+attribute by one level.
 
-Attribute checks are made via a d20 roll with the attribute level acting as a modifier. This is always:
+Attribute checks are made via a d20 roll with the attribute level acting as a modifier. This is
+always:
 
 - -3 for unskilled
 - +0 for novice
@@ -74,9 +80,10 @@ Attribute checks are made via a d20 roll with the attribute level acting as a mo
 
 Natural 20s always succeed. Natural 1s do _not_ always fail.
 
-A critical success is one where the result is >= 10 above the target number, and vice versa for a critical failure. A
-bare success is when the result is exactly the target number, and a bare failure is when the result is exactly one
-below the target number. Everything else is a "normal" success or failure.
+A critical success is one where the result is >= 10 above the target number, and vice versa for a
+critical failure. A bare success is when the result is exactly the target number, and a bare failure
+is when the result is exactly one below the target number. Everything else is a "normal" success or
+failure.
 
 The GM is encouraged to treat these differently to other cases of success or failure.
 
@@ -91,10 +98,13 @@ The GM is encouraged to treat these differently to other cases of success or fai
 ### Social
 
 - Charm: attractiveness, wit, charisma, magnetism, seduction.
-- Guile: social manipulation, hostile persuasion, intimidation, blackmail, lies, gossip, provocation.
+- Guile: social manipulation, hostile persuasion, intimidation, blackmail, lies, gossip,
+  provocation.
 - Intuition: resisting lies, reading others defensively.
-- Empathy: compassion, emotional understanding, reading others connectively, non-hostile persuasion, selflessness.
-- Resolve: bravery, force of will, leadership, oration, command, teaching, adaptability, reactions to surprises.
+- Empathy: compassion, emotional understanding, reading others connectively, non-hostile persuasion,
+  selflessness.
+- Resolve: bravery, force of will, leadership, oration, command, teaching, adaptability, reactions
+  to surprises.
 
 ### Physical
 
@@ -106,8 +116,8 @@ The GM is encouraged to treat these differently to other cases of success or fai
 
 ### Arcane
 
-In a story with magic, Arcane is completely separate. The GM is encouraged to name five schools of magic that work with
-their game setting and (ideally) eight skills for each school of magic.
+In a story with magic, Arcane is completely separate. The GM is encouraged to name five schools of
+magic that work with their game setting and (ideally) eight skills for each school of magic.
 
 The default schools of magic in Angler are based on sources of magic:
 
@@ -115,68 +125,74 @@ The default schools of magic in Angler are based on sources of magic:
 - School of the Psyche: mental magic, e.g., telekinesis, telepathy, illusions, etc.
 - School of the Celestial: space, void, and extra-planar magic, e.g., teleportation, summoning, etc.
 - School of the Blood: life magic, e.g., healing, necromancy, etc.
-- School of the Word: magic of history, language, runes, rules, and knowledge, e.g., divination, enchantment, etc.
+- School of the Word: magic of history, language, runes, rules, and knowledge, e.g., divination,
+  enchantment, etc.
 
 ## Skills
 
 Each of the three categories have "skills."
 
-You begin with a third of the levels (not points) you invested in a category allowed to be invested in the category's
-skills rounded down. For example, if you had 16 points invested in Mental attributes (1 savant, 1 competent, and 2
-novice) that actually means 5 levels for savant, 3 for competent, 2 for each of the two novice (4 total), and 1 for
-unskilled, adding to 13 levels. A third of 13 rounded down is 4, so you can invest 4 skill points in the Mental
-category at the start, enough to bring one skill to competent and one to novice.
+You begin with a third of the levels (not points) you invested in a category allowed to be invested
+in the category's skills rounded down. For example, if you had 16 points invested in Mental
+attributes (1 savant, 1 competent, and 2 novice) that actually means 5 levels for savant, 3 for
+competent, 2 for each of the two novice (4 total), and 1 for unskilled, adding to 13 levels. A third
+of 13 rounded down is 4, so you can invest 4 skill points in the Mental category at the start,
+enough to bring one skill to competent and one to novice.
 
-It is up to the player to decide how much it makes sense to invest in skills; e.g., it might be weird for a very
-logical and book-smart character to be able to investigate well with unskilled Sensing, but that's up for the player to
-role-play.
+It is up to the player to decide how much it makes sense to invest in skills; e.g., it might be
+weird for a very logical and book-smart character to be able to investigate well with unskilled
+Sensing, but that's up for the player to role-play.
 
-On each level up, you can invest into skills to improve them. The number of points to increase per category are equal
-to the sum of the levels in a category divided by 10, rounded up, then that number multiplied by the level. For example,
-for 16 points invested in Mental attributes, that's 13 levels. 13 / 10 rounded up is 2, so every level, you get another
-2 points to invest.
+On each level up, you can invest into skills to improve them. The number of points to increase per
+category are equal to the sum of the levels in a category divided by 10, rounded up, then that
+number multiplied by the level. For example, for 16 points invested in Mental attributes, that's 13
+levels. 13 / 10 rounded up is 2, so every level, you get another 2 points to invest.
 
-This example means that at level 20, that's 19 level ups for 38 points plus the initial 4 points. You will have 42
-points invested in the skills. That's enough for 3 savant skills, 1 expert skill, and 1 competent skill for example.
+This example means that at level 20, that's 19 level ups for 38 points plus the initial 4 points.
+You will have 42 points invested in the skills. That's enough for 3 savant skills, 1 expert skill,
+and 1 competent skill for example.
 
-A maxed out Mental character would have 25 levels. That means 3 points per level, so 68 total points at level 20. That's
-enough for 6 savant skills with 2 points left over. All categories have 8 skills, so it is never possible to max
-out the skills for all categories at level 20, let alone the fact that it takes 88 points to fully max out a single
-category, so a maxed out Mental character is not possible even in Power Fantasy point buy.
+A maxed out Mental character would have 25 levels. That means 3 points per level, so 68 total points
+at level 20. That's enough for 6 savant skills with 2 points left over. All categories have 8
+skills, so it is never possible to max out the skills for all categories at level 20, let alone the
+fact that it takes 88 points to fully max out a single category, so a maxed out Mental character is
+not possible even in Power Fantasy point buy.
 
-A skill will always be what is actually checked unless the attribute makes more sense. As such, they are far more
-likely to be asked for in a check than an attribute. If sub-skills are being used, they then become more likely to be
-rolled than their parent skill.
+A skill will always be what is actually checked unless the attribute makes more sense. As such, they
+are far more likely to be asked for in a check than an attribute. If sub-skills are being used, they
+then become more likely to be rolled than their parent skill.
 
 ### Mental Skills
 
 - Medicine: ability to treat diseases and wounds.
-    - Sub-skills: Surgery, Herbalism, First Aid, Pharmacy, and Psychology.
+    1. Sub-skills: Surgery, Herbalism, First Aid, Pharmacy, and Psychology.
 - Crafting: ability to create things.
-    - Sub-skills: Tailoring, Fletching, Smithing, Cooking, Engineering, and Computing.
+    1. Sub-skills: Tailoring, Fletching, Smithing, Cooking, Engineering, and Computing.
 - Navigation: ability to find one's way.
-    - Sub-skills: Land, Sea, Air, and Space.
+    1. Sub-skills: Land, Sea, Air, and Space.
 - Investigation: ability to use known pieces to point to a fact.
 - Tactics: ability to judge the enemy and the situation.
 - Commerce: appraisal of goods and understanding of the local and wider economy.
 - Lore: represents knowledge that is actually known (tied to Retention).
-    - Sub-skills: History, Arcana, Religion, Nature, and Geography.
+    1. Sub-skills: History, Arcana, Religion, Nature, and Geography.
 - Survival: experience and ability to survive in the wilds.
-    - Sub-skills: Fishing, Camping, Woodcutting, Sailing, Hunting, and Plants.
+    1. Sub-skills: Fishing, Camping, Woodcutting, Sailing, Hunting, and Plants.
 
 ### Social Skills
 
 - Barter: the actual application of commercial skill in the act of buying and selling.
 - Performance: musical, dance, disguise, or other kind of entertainment performance.
 - Lowborn (street wisdom): the wisdom and belonging of being with those on the streets.
-- Highborn (etiquette, politics): the wisdom and belonging of being with those with wealth and power.
+- Highborn (etiquette, politics): the wisdom and belonging of being with those with wealth and
+  power.
 - Culture: tactile belonging to a specific culture.
-    - Sub-skills: specific cultures depending on the setting.
+    1. Sub-skills: specific cultures depending on the setting.
 - Animals: animal handling ability.
 - Institutions: belonging to specific institutions.
-    - Sub-skills: specific institutions depending on the setting, e.g., Faith, Military, Guilds, Naval, etc.
+    1. Sub-skills: specific institutions depending on the setting, e.g., Faith, Military, Guilds,
+       Naval, etc.
 - Language: ability to speak and understand languages.
-    - Sub-skills: specific languages depending on the setting.
+    1. Sub-skills: specific languages depending on the setting.
 
 ### Physical Skills
 
@@ -186,7 +202,7 @@ rolled than their parent skill.
 - Ranged (heavy and crossbows)
 - Riding: ability to ride a horse or other mounts well.
 - Stealth: ability to physically make less sound and have less presence.
-    - Sub-skills: lock-picking, pickpocketing.
+    1. Sub-skills: lock-picking, pickpocketing.
 - Athletics: ability to perform specific feats of strength and endurance.
 - Acrobatics: ability to perform feats requiring acrobatic finesse.
 
@@ -194,7 +210,7 @@ rolled than their parent skill.
 
 - Alchemy: ability to create potions, poisons, and other magical substances.
 - Enchantment: ability to enchant and inscribe items with magic.
-    - Sub-skills: weapons, armour, runes, cards.
+    1. Sub-skills: weapons, armour, runes, cards.
 - Counter-spell: ability to detect and counter the spells of others.
 - Resistance: ability to resist the spells of others and maintain concentration under duress.
 - Meta-magic: ability to modify, understand, and create spells.
@@ -206,45 +222,51 @@ rolled than their parent skill.
 
 Sub-skills are not recommended for tabletop campaigns, but are supported.
 
-A sub-skill is usually homebrew. A sub-skill can be anywhere from unskilled to the same level as the parent skill, but
-not higher. For example, if you have expert Medicine, you can have up to expert Herbalism, but not savant Surgery.
+A sub-skill is usually homebrew. A sub-skill can be anywhere from unskilled to the same level as the
+parent skill, but not higher. For example, if you have expert Medicine, you can have up to expert
+Herbalism, but not savant Surgery.
 
 To increase the level of a sub-skill, you have two options:
 
-1. Ask the GM if you can/hand-waved/arbitrary. This is recommended for all tabletop games, so you don't need to worry
-   about the mathematics. This can also work for any game that does not intend to change the numbers over time.
-2. Every two levels, you can bump one of your sub-skills up by one level. With this method, level 20 players can bump
-   10 times, and it takes 4 bumps to get to savant, which means at level 20 you can still only have two sub-skills at
-   savant. This is the recommended method for video games.
+1. Ask the GM if you can/hand-waved/arbitrary. This is recommended for all tabletop games, so you
+   don't need to worry about the mathematics. This can also work for any game that does not intend
+   to change the numbers over time.
+2. Every two levels, you can bump one of your sub-skills up by one level. With this method, level 20
+   players can bump 10 times, and it takes 4 bumps to get to savant, which means at level 20 you can
+   still only have two sub-skills at savant. This is the recommended method for video games.
 
-Generally, we recommend the second option for all games that use sub-skills at all with option 1 only as a fallback
-simpler option.
+Generally, we recommend the second option for all games that use sub-skills at all with option 1
+only as a fallback simpler option.
 
 ## Personality Sliders
 
-Personality sliders are almost entirely homebrew and do not have anything to do with sliders and so on. This information
-is likely hidden from the player and is only useful when _randomly generating characters_ or for people who already
-know they want something like this.
+Personality sliders are almost entirely homebrew and do not have anything to do with sliders and so
+on. This information is likely hidden from the player and is only useful when _randomly generating
+characters_ or for people who already know they want something like this.
 
-Some aspects of personality _are_ actually represented by the attributes and skills, e.g., thinking vs feeling. A high
-Logic and low Empathy character is not physically able to be a Feeling character over a Thinking one, according to the
-rules set out here. Similarly, a high Empathy character is not allowed to be selfish.
+Some aspects of personality _are_ actually represented by the attributes and skills, e.g., thinking
+vs feeling. A high Logic and low Empathy character is not physically able to be a Feeling character
+over a Thinking one, according to the rules set out here. Similarly, a high Empathy character is not
+allowed to be selfish.
 
 - Introvert, ambivert, extrovert: energy, social approach, comfort zone.
-- Sadistic, even-handed, merciful: how a character treats enemies and those who they have power over.
+- Sadistic, even-handed, merciful: how a character treats enemies and those who they have power
+  over.
 - Melancholic, even-tempered, sanguine: general attitude towards emotions.
-- Traditionalist, reformist, revolutionary: a character's general attitude towards systemic change and the status quo.
+- Traditionalist, reformist, revolutionary: a character's general attitude towards systemic change
+  and the status quo.
 - Misanthrope, careful, trusting: a character's general attitude towards people.
-- Corrupt, desensitised, uncorrupted: a character's participation in what they or those around them believe is immoral.
+- Corrupt, desensitised, uncorrupted: a character's participation in what they or those around them
+  believe is immoral.
 
 ### Spicy Tensions
 
-An introverted, merciful, sanguine, revolutionary, trusting, and corrupt character: a Captain of a pirate crew that is
-kind to their crew and is joyful about the seas. She resents the attitudes of the King's Navy and government and how
-they treat the common people. She is thoughtful and reserved, but a bit of a hedonist, made worse by, well, committing
-piracy, boarding and killing, and stealing.
+An introverted, merciful, sanguine, revolutionary, trusting, and corrupt character: a Captain of a
+pirate crew that is kind to their crew and is joyful about the seas. She resents the attitudes of
+the King's Navy and government and how they treat the common people. She is thoughtful and reserved,
+but a bit of a hedonist, made worse by, well, committing piracy, boarding and killing, and stealing.
 
-An extroverted, sadistic, melancholic, traditionalist, misanthropic, and uncorrupted character: a nobleman who despises
-those underneath him. He is a bully and a tyrant, loud about his power and wealth, with few true friends. However, he
-is truly loyal to his family and his King, and has a strong sense of justice and duty, which the rightfully convicted
-see through his cruelty.
+An extroverted, sadistic, melancholic, traditionalist, misanthropic, and uncorrupted character: a
+nobleman who despises those underneath him. He is a bully and a tyrant, loud about his power and
+wealth, with few true friends. However, he is truly loyal to his family and his King, and has a
+strong sense of justice and duty, which the rightfully convicted see through his cruelty.
